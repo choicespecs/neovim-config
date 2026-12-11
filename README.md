@@ -59,6 +59,12 @@ installed plugins to the revisions in the updated lockfile, then restart Neovim.
 | `Space s g` | Search project text |
 | `Space f` | Format the current buffer |
 
+## Markdown preview
+
+Open a Markdown file and run `:MarkdownPreviewToggle` to start or stop the live
+preview in your browser. Neovim installs the preview server using Node.js and npm
+when it installs or updates the plugin.
+
 ## Upstream Kickstart.nvim notes
 
 ## Introduction

@@ -310,6 +310,15 @@ do
         return
       end
 
+      if name == 'markdown-preview.nvim' then
+        if vim.fn.executable 'npx' == 1 then
+          run_build(name, { 'npx', '--yes', 'yarn', 'install', '--frozen-lockfile' }, vim.fs.joinpath(ev.data.path, 'app'))
+        else
+          vim.notify('Markdown Preview requires Node.js and npm to install its preview server.', vim.log.levels.WARN)
+        end
+        return
+      end
+
       if name == 'nvim-treesitter' then
         if not ev.data.active then vim.cmd.packadd 'nvim-treesitter' end
         vim.cmd 'TSUpdate'
@@ -324,6 +333,8 @@ end
 ---@param repo string
 ---@return string
 local function gh(repo) return 'https://github.com/' .. repo end
+
+vim.pack.add { gh 'iamcco/markdown-preview.nvim' }
 
 -- ============================================================
 -- SECTION 4: UI / CORE UX PLUGINS
