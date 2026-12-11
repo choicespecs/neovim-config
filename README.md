@@ -52,13 +52,169 @@ installed plugins to the revisions in the updated lockfile, then restart Neovim.
 
 ## Shortcuts
 
+Both Leader and Local Leader are **Space**. Keys separated by spaces are
+pressed in sequence, so `Space s f` means press Space, then `s`, then `f`.
+`Ctrl+h` means hold Ctrl while pressing `h`. Uppercase letters are intentional.
+Shortcuts use Normal mode unless another mode is listed.
+
+Press `Space` and pause to see available leader shortcuts in WhichKey.
+Use `Space s k` to search keymaps. For standard Neovim commands, see
+`:help quickref`.
+
+### Windows, files, and editing
+
 | Keys | Action |
 | --- | --- |
-| `Space e` | Toggle the file explorer |
+| `Ctrl+h` / `Ctrl+l` | Focus the window to the left or right |
+| `Ctrl+j` / `Ctrl+k` | Focus the window below or above |
+| `Space Tab` | Switch to the previously focused window |
+| `Esc` | Clear search highlighting |
+| `Esc Esc` | Leave Terminal mode |
+| `Space e` | Toggle the Neo-tree file explorer |
+| `\` | Reveal the current file in Neo-tree. In the filesystem tree, close the explorer |
+| `Space f` | Format with Conform in Normal or Visual mode |
+| `Space q` | Open the diagnostics location list |
+| `[d` / `]d` | Jump to the previous or next diagnostic and show its details |
+| `Space m p` | Start or stop the browser preview in a Markdown buffer |
+
+From your project root, run `nvim` and press `Space e` to open Neo-tree.
+Press `Enter` on a file to open it and use `Space Tab` to switch between
+the sidebar and the editing window. Run `nvim .` to open Neo-tree at startup.
+
+In Neo-tree, press `?` for the full list of shortcuts for the current view.
+Common keys are `Enter` to open, `Space` to expand or collapse a node,
+`s` or `S` to open in a vertical or horizontal split, `t` to open in a tab,
+`a` to create a file, `A` to create a directory, `r` to rename, and `q` to close.
+
+### Search with Telescope
+
+| Keys | Action |
+| --- | --- |
 | `Space s f` | Find files |
-| `Space s g` | Search project text |
-| `Space f` | Format the current buffer |
-| `Space m p` | Toggle the live preview in Markdown buffers |
+| `Space s g` | Search project text with live grep |
+| `Space s w` | Search for the word under the cursor or the Visual selection |
+| `Space s /` | Search text across open files |
+| `Space /` | Fuzzy search within the current buffer |
+| `Space Space` | Find open buffers |
+| `Space s .` | Find recent files |
+| `Space s r` | Resume the previous Telescope picker |
+| `Space s s` | Browse Telescope pickers |
+| `Space s h` | Search help tags |
+| `Space s k` | Search keymaps |
+| `Space s c` | Search commands |
+| `Space s d` | Browse diagnostics |
+| `Space s n` | Find files in the Neovim config directory |
+
+Inside a Telescope picker, use `Enter` to open the selected result and
+`Ctrl+n` / `Ctrl+p` to move through results in Insert mode. Press `Ctrl+/`
+in Insert mode or `?` in Normal mode to see all keys for that picker.
+
+### Language server (LSP)
+
+These shortcuts apply when a language server is attached. Actions depend on
+what the server supports.
+
+| Keys | Action |
+| --- | --- |
+| `grd` | Go to definition with Telescope |
+| `grD` | Go to declaration |
+| `grr` | Find references with Telescope |
+| `gri` | Find implementations with Telescope |
+| `grt` | Find type definitions with Telescope |
+| `gO` | Browse document symbols with Telescope |
+| `gW` | Search workspace symbols with Telescope |
+| `grn` | Rename the symbol under the cursor |
+| `gra` | Show code actions in Normal or Visual mode |
+| `Space t h` | Toggle inlay hints when supported |
+| `K` | Show hover documentation (Neovim default) |
+| `grx` | Run a code lens (Neovim default) |
+| `Ctrl+s` | Show signature help in Insert mode (Neovim default) |
+
+### Completion and snippets
+
+These are the Blink Insert-mode shortcuts.
+
+| Keys | Action |
+| --- | --- |
+| `Ctrl+Space` | Open completion or toggle documentation for the selected entry |
+| `Ctrl+n` / `Down` | Select the next suggestion |
+| `Ctrl+p` / `Up` | Select the previous suggestion |
+| `Ctrl+y` | Accept the selected suggestion |
+| `Ctrl+e` | Cancel completion |
+| `Ctrl+b` / `Ctrl+f` | Scroll completion documentation up or down |
+| `Tab` / `Shift+Tab` | Jump to the next or previous snippet placeholder |
+| `Ctrl+k` | Toggle signature help |
+
+Blink also provides these Command-line mode shortcuts.
+
+| Keys | Action |
+| --- | --- |
+| `Tab` / `Shift+Tab` | Start completion or cycle forward or backward |
+| `Ctrl+Space` | Show completion |
+| `Ctrl+n` / `Right` | Select the next suggestion |
+| `Ctrl+p` / `Left` | Select the previous suggestion |
+| `Ctrl+y` | Accept the selected suggestion |
+| `Ctrl+e` | Cancel completion |
+| `End` | Hide the completion menu |
+
+### Git (Gitsigns)
+
+These mappings are available in buffers where Gitsigns attaches.
+
+| Keys | Action |
+| --- | --- |
+| `[c` / `]c` | Jump to the previous or next Git hunk. In diff mode, use Neovim’s diff navigation |
+| `Space h s` | Stage the current hunk or the Visual selection |
+| `Space h r` | Reset the current hunk or the Visual selection |
+| `Space h S` | Stage the current buffer |
+| `Space h R` | Reset changes in the current buffer |
+| `Space h p` | Preview the hunk in a popup |
+| `Space h i` | Preview the hunk inline |
+| `Space h b` | Show Git blame details for the current line |
+| `Space h d` | Diff against the current base (the index by default) |
+| `Space h D` | Diff against `~` (the parent of HEAD) |
+| `Space h q` | List hunks in the current file in quickfix |
+| `Space h Q` | List hunks across the repository in quickfix |
+| `Space t b` | Toggle current-line blame |
+| `Space t w` | Toggle word diff within changed lines |
+| `ih` | Select a hunk in Visual or Operator-pending mode, for example `yih` to yank it |
+
+### Text objects and surroundings
+
+With mini.ai, follow the prefix with a text-object identifier such as `)` for
+parentheses or `q` for quotes. Use the text objects in Visual or Operator-pending
+mode. For example, `va)` selects parentheses and their contents, and `yiiq`
+yanks inside the next quoted string.
+
+| Keys | Action |
+| --- | --- |
+| `a` / `i` | Select around or inside a text object |
+| `aa` / `ii` | Select around or inside the next text object |
+| `al` / `il` | Select around or inside the previous text object |
+| `g[` / `g]` | Move to the left or right edge of a text object |
+| `sa` | Add surroundings in Normal or Visual mode, for example `saiw)` wraps the current word in parentheses |
+| `sd` | Delete surroundings, for example `sd'` removes single quotes |
+| `sr` | Replace surroundings, for example `sr)'` changes parentheses to single quotes |
+| `sf` / `sF` | Find a surrounding delimiter to the right or left |
+| `sh` | Highlight surrounding delimiters |
+
+For mini.surround’s delete, replace, find, and highlight commands, append `l` or
+`n` to the command prefix to target the previous or next surrounding. See
+`:help MiniAi-builtin-textobjects` and `:help MiniSurround-surrounding-specification` for identifiers.
+
+### Optional debugger
+
+Enable `require 'kickstart.plugins.debug'` in `init.lua` to use these mappings.
+
+| Keys | Action |
+| --- | --- |
+| `F5` | Start or continue debugging |
+| `F1` | Step into |
+| `F2` | Step over |
+| `F3` | Step out |
+| `F7` | Toggle the debugger UI |
+| `Space b` | Toggle a breakpoint |
+| `Space B` | Set a conditional breakpoint |
 
 ## Markdown preview
 
