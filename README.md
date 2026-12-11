@@ -1,4 +1,48 @@
-# kickstart.nvim
+# Neovim config
+
+Personal Neovim settings based on [Kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim).
+The plugin lockfile records the installed plugin revisions.
+
+## Install on another machine
+
+Use Neovim 0.12 or newer. Install Git, ripgrep, fd, the Tree-sitter CLI,
+Node.js with npm, curl, unzip, make, and a C compiler. LazyGit is optional.
+On macOS with Homebrew and the Xcode Command Line Tools, you can install
+the additional tools with:
+
+```sh
+brew install neovim ripgrep fd tree-sitter-cli node lazygit
+```
+
+On macOS or Linux, clone the repository and start Neovim:
+
+```sh
+git clone https://github.com/choicespecs/neovim-config.git "${XDG_CONFIG_HOME:-$HOME/.config}/nvim"
+nvim
+```
+
+Move an existing Neovim configuration aside before cloning. On Windows,
+use the configuration directory reported by `:echo stdpath('config')`.
+On first launch, Neovim installs the plugins and Mason installs the Lua,
+Python, and TypeScript language servers plus StyLua. Run `:Mason` to check
+installation progress.
+
+## Sync settings
+
+Run `git pull` in the configuration directory to fetch changes. Run
+`:lua vim.pack.update(nil, { target = 'lockfile' })` inside Neovim to sync
+installed plugins to the revisions in the updated lockfile, then restart Neovim.
+
+## Shortcuts
+
+| Keys | Action |
+| --- | --- |
+| `Space e` | Toggle the file explorer |
+| `Space s f` | Find files |
+| `Space s g` | Search project text |
+| `Space f` | Format the current buffer |
+
+## Upstream Kickstart.nvim notes
 
 ## Introduction
 
