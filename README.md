@@ -3,7 +3,24 @@
 Personal Neovim settings based on [Kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim).
 The plugin lockfile records the installed plugin revisions.
 
-## Install on another machine
+## Reset and install on macOS or Linux
+
+Download and run the installer:
+
+```sh
+curl -fsSLo neovim-install.sh https://raw.githubusercontent.com/choicespecs/neovim-config/main/install.sh
+bash neovim-install.sh
+nvim
+```
+
+The installer clones the latest config before moving any existing config into a
+backup directory beside it. It prints the backup path and preserves Neovim's
+plugin data, cache, and undo history. On macOS, it uses Homebrew if available
+to install missing command-line tools. On Linux, install missing tools with
+your package manager first.
+
+## Manual installation
+
 
 Use Neovim 0.12 or newer. Install Git, ripgrep, fd, the Tree-sitter CLI,
 Node.js with npm, curl, unzip, make, and a C compiler. LazyGit is optional.
