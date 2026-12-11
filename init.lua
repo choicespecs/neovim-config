@@ -335,6 +335,13 @@ end
 local function gh(repo) return 'https://github.com/' .. repo end
 
 vim.pack.add { gh 'iamcco/markdown-preview.nvim' }
+vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('markdown-preview-mapping', { clear = true }),
+  pattern = 'markdown',
+  callback = function(ev)
+    vim.keymap.set('n', '<leader>mp', '<cmd>MarkdownPreviewToggle<cr>', { buffer = ev.buf, desc = 'Toggle Markdown preview' })
+  end,
+})
 
 -- ============================================================
 -- SECTION 4: UI / CORE UX PLUGINS
@@ -423,6 +430,7 @@ do
     spec = {
       { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
       { '<leader>t', group = '[T]oggle' },
+      { '<leader>m', group = '[M]arkdown' },
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
     },
